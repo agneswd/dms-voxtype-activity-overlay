@@ -24,7 +24,7 @@ A [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) daemon p
 - [DankMaterialShell](https://github.com/AvengeMedia/DankMaterialShell) >= 1.5.0
 - [VoxType](https://github.com/peteonrails/voxtype) speech-to-text daemon
 - [cava](https://github.com/karlstav/cava) audio visualizer
-- [PipeWire](https://pipewire.org) (for mic capture)
+- [PipeWire](https://pipewire.org) with `pipewire-pulse` (for mic capture)
 
 ## Install
 
