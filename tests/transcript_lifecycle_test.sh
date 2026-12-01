@@ -25,7 +25,7 @@ grep -Fq 'visible: root.pillActive || root.displayGenerating || (root.showTransc
     fail "overlay does not stay mapped while the generating pill is up"
 grep -Fq 'root.pendingGeneration = true' "$QML" ||
     fail "recording end does not hold the generating pill"
-grep -Fq 'DankSpinner' "$QML" ||
+grep -Fq 'DSpinner' "$QML" ||
     fail "generating spinner is missing"
 grep -Fq 'visible: root.isRecording && !root.displayGenerating && root.visualizerMode === "waveform"' "$QML" ||
     fail "waveform is not held hidden after generating"

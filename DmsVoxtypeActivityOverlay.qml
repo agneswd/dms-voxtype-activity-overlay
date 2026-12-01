@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 // Daemon plugin: shows a Cava audio-visualization pill while VoxType
 // records, then a spinner in that slot while it transcribes.
@@ -414,7 +415,7 @@ PluginComponent {
                     anchors.verticalCenter: parent.verticalCenter
                     clip: !root.displayGenerating
 
-                    DankSpinner {
+                    DSpinner {
                         id: generatingSpinner
                         visible: root.displayGenerating
                         running: visible
@@ -481,7 +482,7 @@ PluginComponent {
                     }
                 }
 
-                DankActionButton {
+                DActionButton {
                     id: cancelButton
                     visible: root.showTrailingSlot
                     anchors.verticalCenter: parent.verticalCenter
