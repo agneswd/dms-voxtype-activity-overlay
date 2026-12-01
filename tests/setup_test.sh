@@ -146,6 +146,14 @@ run_setup --uninstall >/dev/null
 [ "$(cat "$TEST_CONFIG/cava/dms-voxtype-activity-overlay.ini")" = "user config" ] ||
     fail "uninstall removed a pre-existing Cava config"
 
+new_case managed_cava
+run_setup >/dev/null
+printf 'stale\n' > "$TEST_CONFIG/cava/dms-voxtype-activity-overlay.ini"
+run_setup >/dev/null
+cmp -s "$ROOT/config/cava/dms-voxtype-activity-overlay.ini" \
+    "$TEST_CONFIG/cava/dms-voxtype-activity-overlay.ini" ||
+    fail "rerun did not refresh the managed Cava config"
+
 new_case unconfigured
 : > "$VOXTYPE_CONFIG"
 if run_setup >/dev/null 2>&1; then

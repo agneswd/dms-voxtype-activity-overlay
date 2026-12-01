@@ -229,7 +229,9 @@ fi
 
 echo "[2/4] Installing Cava config..."
 mkdir -p "$(dirname "$CAVA_CONFIG")" "$STATE_DIR"
-if [ ! -e "$CAVA_CONFIG" ]; then
+# Refresh the config when this script installed it, so fixes reach old installs.
+# Leave a config that the user made alone.
+if [ ! -e "$CAVA_CONFIG" ] || [ -f "$CAVA_MARKER" ]; then
     cp "$PLUGIN_DIR/config/cava/dms-voxtype-activity-overlay.ini" "$CAVA_CONFIG"
     : > "$CAVA_MARKER"
 fi
