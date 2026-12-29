@@ -104,9 +104,10 @@ removes files created by setup.
 |---------|---------|-------------|
 | Visualizer Mode | Scrolling Waveform | Switch between a smooth scrolling waveform and live frequency bars |
 | Visualizer Sensitivity | 180% | Scales how much the bars react to mic input |
-| Show Cancel Button | on | Cancel the current recording or transcription |
-| Show Final Transcript | on | Display the final recognized text after transcribing |
+| Show Cancel Button | on | Cancel the current recording or transcription. Hidden while text is typed live |
+| Show Final Transcript | on | Display the final recognized text after transcribing. Not shown when text is typed live |
 | Transcript Time On Screen | 3600ms | How long the transcript bubble stays visible |
+| Output Mode (VoxType) | VoxType config | Switches VoxType's `output.mode` (`type`, `clipboard`, or `paste`) in `config.toml` and restarts `voxtype.service` if active. With streaming, `type` writes as you speak; `clipboard` and `paste` deliver the whole text on stop (`output.streaming_commit`) |
 | Pill Opacity | 94% | Overall opacity of the recording pill |
 | Transcript Opacity | 96% | Overall opacity of the transcript bubble |
 
