@@ -29,7 +29,7 @@ grep -Fq 'DSpinner' "$QML" ||
     fail "generating spinner is missing"
 grep -Fq 'visible: root.isRecording && !root.displayGenerating && root.visualizerMode === "waveform"' "$QML" ||
     fail "waveform is not held hidden after generating"
-grep -Fq 'readonly property bool showTrailingSlot: showCancelButton && (isRecording || displayGenerating)' "$QML" ||
+grep -Fq 'readonly property bool showTrailingSlot: showCancelButton && canCancel && (isRecording || displayGenerating)' "$QML" ||
     fail "cancel button is not kept while generating"
 grep -Fq '? (showTrailingSlot ? 104 : 64)' "$QML" ||
     fail "pill does not shrink to the spinner while generating"

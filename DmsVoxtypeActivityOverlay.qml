@@ -39,7 +39,11 @@ PluginComponent {
     property real waveformScrollProgress: 0
     readonly property bool isGenerating: currentState === "transcribing" || waitingForTranscript || pendingGeneration
     readonly property bool pillActive: isRecording || isGenerating
-    readonly property bool showTrailingSlot: showCancelButton && (isRecording || displayGenerating)
+    // Live streaming types text as it is spoken, so there is nothing left to
+    // cancel. With streaming_commit = "on_stop" nothing is typed until the end.
+    property bool streamingCommitsOnStop: false
+    readonly property bool canCancel: currentState !== "streaming" || streamingCommitsOnStop
+    readonly property bool showTrailingSlot: showCancelButton && canCancel && (isRecording || displayGenerating)
     readonly property int pillWidth: displayGenerating
         ? (showTrailingSlot ? 104 : 64)
         : (showTrailingSlot ? 216 : 176)
@@ -197,17 +201,18 @@ PluginComponent {
                     const obj = JSON.parse(line.trim())
                     const nextState = obj.class || "idle"
                     const previousState = root.currentState
+                    const isLiveRecording = (nextState === "recording" || nextState === "streaming")
 
-                    if (root.cancelRequested && nextState !== "recording") {
+                    if (root.cancelRequested && !isLiveRecording) {
                         root.currentState = nextState
                         root.isRecording = false
                         root.resetOverlayState(true)
                         return
                     }
 
-                    // Hold the generating pill before recording drops, so a
+                    // Hold the generating pill before batch recording drops, so a
                     // brief idle gap cannot hide the overlay.
-                    if (previousState === "recording" && nextState !== "recording") {
+                    if (previousState === "recording" && !isLiveRecording) {
                         root.pendingGeneration = true
                         root.displayGenerating = true
                         generatingHoldTimeout.restart()
@@ -225,10 +230,26 @@ PluginComponent {
                         }
                     }
 
+                    if (nextState === "streaming" && previousState !== "streaming") {
+                        root.streamingCommitsOnStop = false
+                        streamingCommitReader.running = true
+                    }
+
                     root.currentState = nextState
-                    root.isRecording = (nextState === "recording")
+                    root.isRecording = isLiveRecording
                 } catch (_) {}
             }
+        }
+    }
+
+    // Older VoxType versions lack this key and always type live.
+    Process {
+        id: streamingCommitReader
+        command: ["voxtype", "config", "get", "output.streaming_commit"]
+        running: false
+
+        stdout: StdioCollector {
+            onStreamFinished: root.streamingCommitsOnStop = text.trim() === "on_stop"
         }
     }
 
@@ -311,7 +332,7 @@ PluginComponent {
         id: overlay
         visible: root.pillActive || root.displayGenerating || (root.showTranscriptText && root.transcriptVisible)
         mask: Region {
-            item: cancelButton
+            item: root.showTrailingSlot ? cancelButton : null
         }
 
         anchors {
